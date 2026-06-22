@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Houda</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- PixiJS for smooth pixel art rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+    <!-- Pixel font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-text">Loading...</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- PixiJS Canvas will be appended here -->
+    </div>
+
+    <!-- UI Overlay for HTML elements (dialogue, buttons, inputs) -->
+    <div id="ui-overlay">
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="hidden">
+            <div id="dialogue-name"></div>
+            <div id="dialogue-text"></div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-container" class="hidden">
+            <div id="countdown-label">Time until midnight</div>
+            <div id="countdown-timer">00:00:00</div>
+        </div>
+
+        <!-- Input Box for Wishes/Messages -->
+        <div id="input-container" class="hidden">
+            <input type="text" id="player-input" placeholder="Type here..." maxlength="200">
+            <button id="submit-input">Submit</button>
+        </div>
+
+        <!-- Choice Buttons Container -->
+        <div id="choices-container" class="hidden"></div>
+
+        <!-- Action Buttons -->
+        <div id="action-buttons" class="hidden"></div>
+
+        <!-- Blackout Overlay -->
+        <div id="blackout-overlay"></div>
+
+        <!-- Blink Overlay -->
+        <div id="blink-overlay"></div>
+
+        <!-- Candle Glow Overlay -->
+        <div id="candle-glow"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/dialogue.js"></script>
+    <script src="js/acts.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

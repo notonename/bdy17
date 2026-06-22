@@ -1,0 +1,617 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #0a0a0a;
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-text {
+    font-size: 16px;
+    color: #e8c97a;
+    margin-bottom: 20px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 8px;
+    border: 2px solid #e8c97a;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: #e8c97a;
+    transition: width 0.3s;
+}
+
+/* ===== GAME CONTAINER ===== */
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Fallback gradient backgrounds for each act - JS will set the class */
+    background: #0a0a0a;
+    transition: filter 1s, background 1s;
+}
+
+#game-container.act1-room {
+    background: 
+        radial-gradient(circle at 50% 70%, rgba(139, 90, 43, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 30% 40%, rgba(200, 150, 80, 0.1) 0%, transparent 30%),
+        linear-gradient(180deg, #1a1208 0%, #0d0904 50%, #0a0a0a 100%);
+}
+
+#game-container.act2-dark {
+    background: #000;
+}
+
+#game-container.act3-cake {
+    background: 
+        radial-gradient(circle at 50% 60%, rgba(255, 180, 50, 0.1) 0%, transparent 40%),
+        linear-gradient(180deg, #0d0904 0%, #0a0a0a 100%);
+}
+
+#game-container.act5-bedroom {
+    background: 
+        radial-gradient(circle at 80% 30%, rgba(100, 120, 180, 0.15) 0%, transparent 40%),
+        linear-gradient(180deg, #0a0e1a 0%, #050810 50%, #0a0a0a 100%);
+}
+
+#game-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ===== UI OVERLAY ===== */
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#ui-overlay > * {
+    pointer-events: auto;
+}
+
+/* ===== DIALOGUE BOX ===== */
+#dialogue-box {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 700px;
+    background: rgba(10, 10, 20, 0.92);
+    border: 3px solid #e8c97a;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+#dialogue-box.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#dialogue-box.hidden {
+    display: none;
+}
+
+#dialogue-name {
+    font-size: 12px;
+    color: #e8c97a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    min-height: 16px;
+    font-weight: bold;
+}
+
+#dialogue-text {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #f0e6d0;
+    min-height: 60px;
+}
+
+#dialogue-text::after {
+    content: '▋';
+    animation: cursor-blink 0.6s step-end infinite;
+    color: #e8c97a;
+    margin-left: 2px;
+}
+
+#dialogue-text.done::after {
+    display: none;
+}
+
+/* ===== COUNTDOWN ===== */
+#countdown-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#countdown-container.visible {
+    opacity: 1;
+}
+
+#countdown-container.hidden {
+    display: none;
+}
+
+#countdown-label {
+    font-size: 10px;
+    color: #e8c97a;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    animation: label-float 3s ease-in-out infinite;
+}
+
+#countdown-timer {
+    font-size: 48px;
+    color: #fff;
+    text-shadow: 
+        0 0 20px rgba(232, 201, 122, 0.6),
+        0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 4px;
+    animation: timer-float 3s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+/* ===== INPUT CONTAINER ===== */
+#input-container {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#input-container.visible {
+    opacity: 1;
+}
+
+#input-container.hidden {
+    display: none;
+}
+
+#player-input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    padding: 12px 16px;
+    width: 350px;
+    max-width: 80vw;
+    background: rgba(10, 10, 20, 0.9);
+    border: 2px solid #e8c97a;
+    border-radius: 6px;
+    color: #f0e6d0;
+    outline: none;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+#player-input::placeholder {
+    color: #888;
+}
+
+#player-input:focus {
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(232, 201, 122, 0.3);
+}
+
+#submit-input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 10px 24px;
+    background: #e8c97a;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+#submit-input:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+
+/* ===== CHOICES CONTAINER ===== */
+#choices-container {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#choices-container.visible {
+    opacity: 1;
+}
+
+#choices-container.hidden {
+    display: none;
+}
+
+.choice-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 12px 30px;
+    background: rgba(10, 10, 20, 0.9);
+    color: #e8c97a;
+    border: 2px solid #e8c97a;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 200px;
+    text-align: center;
+}
+
+.choice-btn:hover {
+    background: #e8c97a;
+    color: #1a1a1a;
+    transform: scale(1.05);
+}
+
+/* ===== ACTION BUTTONS ===== */
+#action-buttons {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#action-buttons.visible {
+    opacity: 1;
+}
+
+#action-buttons.hidden {
+    display: none;
+}
+
+.action-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 12px 30px;
+    background: rgba(232, 201, 122, 0.95);
+    color: #1a1a1a;
+    border: 2px solid #e8c97a;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    animation: btn-float 2s ease-in-out infinite;
+}
+
+.action-btn:hover {
+    background: #fff;
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 0 20px rgba(232, 201, 122, 0.4);
+}
+
+/* ===== BLACKOUT OVERLAY ===== */
+#blackout-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity 0.5s;
+}
+
+#blackout-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ===== BLINK OVERLAY ===== */
+#blink-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 55;
+}
+
+/* ===== CANDLE GLOW ===== */
+#candle-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.5s;
+    background: radial-gradient(
+        circle at 50% 60%,
+        rgba(255, 180, 50, 0.15) 0%,
+        rgba(255, 120, 30, 0.08) 25%,
+        transparent 60%
+    );
+}
+
+#candle-glow.active {
+    opacity: 1;
+    animation: candle-flicker 0.1s ease-in-out infinite alternate;
+}
+
+/* ===== PIXEL ART NAME TEXT ===== */
+#name-text-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    color: #e8c97a;
+    text-shadow: 
+        0 0 10px rgba(232, 201, 122, 0.8),
+        0 0 30px rgba(232, 201, 122, 0.4),
+        2px 2px 0 #8b6914;
+    letter-spacing: 6px;
+    animation: name-sparkle 2s ease-in-out infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#name-text-display.visible {
+    opacity: 1;
+}
+
+/* ===== SMOKE PARTICLES CONTAINER ===== */
+#smoke-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.smoke-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(200, 200, 200, 0.4);
+    border-radius: 50%;
+    animation: smoke-rise 3s ease-out forwards;
+}
+
+/* ===== SPARKLE PARTICLES ===== */
+#sparkle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.sparkle-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #e8c97a;
+    border-radius: 50%;
+    animation: sparkle-float 2s ease-in-out infinite;
+}
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Fixed countdown animations - apply to children separately */
+@keyframes label-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes timer-float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+@keyframes btn-float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+@keyframes candle-flicker {
+    0% {
+        background: radial-gradient(
+            circle at 50% 60%,
+            rgba(255, 180, 50, 0.15) 0%,
+            rgba(255, 120, 30, 0.08) 25%,
+            transparent 60%
+        );
+    }
+    100% {
+        background: radial-gradient(
+            circle at 50% 58%,
+            rgba(255, 200, 80, 0.18) 0%,
+            rgba(255, 140, 40, 0.1) 28%,
+            transparent 58%
+        );
+    }
+}
+
+@keyframes smoke-rise {
+    0% {
+        opacity: 0.5;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(3);
+    }
+}
+
+@keyframes sparkle-float {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes name-sparkle {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px rgba(232, 201, 122, 0.8),
+            0 0 30px rgba(232, 201, 122, 0.4),
+            2px 2px 0 #8b6914;
+    }
+    50% {
+        text-shadow: 
+            0 0 20px rgba(232, 201, 122, 1),
+            0 0 50px rgba(232, 201, 122, 0.6),
+            0 0 80px rgba(232, 201, 122, 0.3),
+            2px 2px 0 #8b6914;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    25% { transform: translateX(-50%) translateY(-2px); }
+    75% { transform: translateX(-50%) translateY(2px); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    #countdown-timer {
+        font-size: 28px;
+    }
+    
+    #dialogue-box {
+        width: 95%;
+        padding: 12px;
+    }
+    
+    #dialogue-text {
+        font-size: 9px;
+    }
+    
+    #player-input {
+        width: 280px;
+    }
+    
+    .choice-btn, .action-btn {
+        font-size: 9px;
+        padding: 10px 20px;
+        min-width: 160px;
+    }
+    
+    #name-text-display {
+        font-size: 24px;
+    }
+}
